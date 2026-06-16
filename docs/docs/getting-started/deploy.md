@@ -1,12 +1,12 @@
 ---
 sidebar_position: 1
-description: Deploy TRIP
+description: Deploy Discoveroo
 ---
 
 # Deployment
 
 Deployment is designed to be simple using Docker.
-If you need help, feel free to open a [discussion](https://github.com/itskovacs/trip/discussions).
+If you need help, feel free to open a [discussion](https://github.com/ourtinyapps/trip-fork-/discussions).
 
 ### Option 1: Docker Compose (Recommended)
 
@@ -20,8 +20,8 @@ docker-compose up -d
 
 ```bash
 # Ensure you have the latest image
-docker pull ghcr.io/itskovacs/trip:1
+docker pull ghcr.io/ourtinyapps/trip-fork-:1
 
 # Run the container
-docker run -d -p 8080:8000 -v ./storage:/app/storage ghcr.io/itskovacs/trip:1
+docker run -d -p 8080:8000 -v ./storage:/app/storage ghcr.io/ourtinyapps/trip-fork-:1
 ```

@@ -17,22 +17,6 @@
     (removeEmitter)="removePlaceGPX()" (closeEmitter)="closePlaceGPX()"></app-place-gpx>
   }
 
-  <div class="fixed top-0 left-0 z-40 pointer-events-none">
-    <div class="mx-4 mt-4 sm:mx-6 sm:mt-6 pointer-events-auto">
-      <div
-        class="w-fit h-12 p-2 bg-white/70 dark:bg-primary-900/70 backdrop-blur-xl rounded-lg shadow-lg shadow-black/5">
-        <div (click)="navigateToTrips()"
-          class="cursor-pointer flex items-center gap-2.5 h-8 px-4 hover:bg-primary-100 dark:hover:bg-primary-800 rounded-lg">
-          <div class="w-6 h-6 rounded-lg flex items-center justify-center flex-none">
-            <i class="pi pi-list text-xs"></i>
-          </div>
-          <span class="hidden sm:inline text-sm font-semibold text-primary-900 dark:text-white">{{ t('trips.title') }}
-          </span>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <div class="fixed top-0 right-0 z-40 pointer-events-none">
     <div class="pointer-events-auto mr-4 mt-4 sm:mr-6 sm:mt-6 lg:w-88">
       <div
@@ -431,7 +415,7 @@
             <p-tabpanel [value]="0">
               <div class="max-h-[60vh] overflow-y-auto">
                 <div class="mt-4 grid md:grid-cols-2 gap-4">
-                  <a href="https://itskovacs.github.io/trip/docs/intro" target="_blank"
+                  <a href="https://ourtinyapps.github.io/trip-fork-/docs/intro" target="_blank"
                     class="group relative p-6 bg-linear-to-br from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-2xl hover:shadow-lg transition-all duration-200 overflow-clip">
                     <div class="flex gap-4 items-center relative z-10">
                       <div class="text-4xl transition-transform group-hover:scale-110 duration-300">📘</div>
@@ -447,7 +431,7 @@
                     </div>
                   </a>
 
-                  <a href="https://ko-fi.com/itskovacs" target="_blank"
+                  <a href="https://ko-fi.com/ourtinyapps" target="_blank"
                     class="cursor-pointer group relative p-6 bg-linear-to-br from-pink-50 to-rose-50 dark:from-pink-900/20 dark:to-rose-900/20 rounded-2xl hover:shadow-lg transition-all duration-200 overflow-clip">
                     <div class="flex gap-4 items-center relative z-10">
                       <div class="text-4xl transition-transform group-hover:scale-110 duration-300">💖</div>
@@ -501,7 +485,7 @@
                   class="mt-6 flex gap-2 justify-center items-center text-sm font-medium text-primary-500 dark:text-primary-400">
                   <span>{{ t('settings.made_with') }}</span>
                   &middot;
-                  <span class="cursor-pointer" (click)="toGithub()"><i class="pi pi-github text-sm!"></i> TRIP</span>
+                  <span class="cursor-pointer" (click)="toGithub()"><i class="pi pi-github text-sm!"></i> Discoveroo</span>
                 </div>
               </div>
             </p-tabpanel>
@@ -1332,7 +1316,7 @@
                     <div class="flex items-center gap-3 min-w-0 flex-1">
                       <i class="pi pi-sync shrink-0 text-red-500"></i>
                       <div class="min-w-0">
-                        <span class="text-sm font-medium text-primary-900 dark:text-primary-100 block">TRIP {{
+                        <span class="text-sm font-medium text-primary-900 dark:text-primary-100 block">Discoveroo {{
                           info()?.update }}</span>
                         <p class="text-xs text-primary-400 dark:text-primary-500">{{ t('settings.new_version') }}
                         </p>
@@ -1344,7 +1328,7 @@
                     <div class="flex items-center gap-3 min-w-0 flex-1">
                       <i class="pi pi-sync shrink-0 text-emerald-500"></i>
                       <div class="min-w-0">
-                        <span class="text-sm font-medium text-primary-900 dark:text-primary-100 block">TRIP {{
+                        <span class="text-sm font-medium text-primary-900 dark:text-primary-100 block">Discoveroo {{
                           info()?.version }}</span>
                         <p class="text-xs text-primary-400 dark:text-primary-500">{{ t('settings.ensure_latest')
                           }}</p>

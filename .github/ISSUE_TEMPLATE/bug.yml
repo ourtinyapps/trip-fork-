@@ -3,7 +3,7 @@ description: Report something that is not working as expected.
 title: "[Bug]: "
 labels: ["bug"]
 assignees:
-  - itskovacs
+  - ourtinyapps
 
 body:
   - type: markdown

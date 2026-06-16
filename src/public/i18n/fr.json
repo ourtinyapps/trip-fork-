@@ -1,7 +1,113 @@
 {
+  "lifecycle": {
+    "title": "Discoveroo",
+    "coming_soon": "Coming soon",
+    "planned": "Planned",
+    "dream": {
+      "name": "Dream",
+      "tagline": "Where could I go, and why",
+      "intent": "Collect the sparks of inspiration that become your next trip — places you've saved, ideas from friends, that photo you can't stop thinking about.",
+      "artifacts": [
+        "Idea inbox",
+        "Saved inspiration",
+        "Rough seasons & budgets"
+      ]
+    },
+    "explore": {
+      "name": "Explore",
+      "tagline": "Map and compare the possibilities",
+      "intent": "Research destinations and points of interest on the map, compare options, and get a feel for feasibility before committing.",
+      "artifacts": [
+        "Interactive map",
+        "Saved points of interest",
+        "Comparisons"
+      ]
+    },
+    "decide": {
+      "name": "Decide",
+      "tagline": "Turn options into a plan",
+      "intent": "The go/no-go gate: lock dates, set a budget, and confirm who's coming. Save a reusable traveller profile and score options so the choice is explicit.",
+      "artifacts": [
+        "Traveller profile",
+        "Decision matrix",
+        "Locked dates & budget"
+      ]
+    },
+    "book": {
+      "name": "Book",
+      "tagline": "Lock in flights, stays and activities",
+      "intent": "Track flights, accommodation, car rental and key activities, with references kept alongside the day they belong to.",
+      "artifacts": [
+        "Bookings by day",
+        "Confirmation references",
+        "Deal links"
+      ]
+    },
+    "prepare": {
+      "name": "Prepare",
+      "tagline": "Everything before you leave",
+      "intent": "Passports, visas, vaccinations, insurance, driving permits, connectivity and packing — the things that trips go wrong without.",
+      "artifacts": [
+        "Document wallet",
+        "Visa & health checklist",
+        "Packing list"
+      ]
+    },
+    "plan": {
+      "name": "Plan",
+      "tagline": "Your day-by-day itinerary",
+      "intent": "Build the shareable plan: days, timed items, routing and buffers, drawing on the places you saved while exploring.",
+      "artifacts": [
+        "Day-by-day itinerary",
+        "Routing & buffers",
+        "Shareable plan"
+      ]
+    },
+    "travel": {
+      "name": "Travel",
+      "tagline": "Your companion on the road",
+      "intent": "An in-trip dashboard for daily decisions: navigate, adapt to changes, track spend, and find what's near you and open now.",
+      "artifacts": [
+        "Today view",
+        "Live spend tracking",
+        "What's near me"
+      ]
+    },
+    "log": {
+      "name": "Log",
+      "tagline": "Capture it as it happens",
+      "intent": "Low-friction capture along the way — photos, notes, receipts, voice memos and the places you actually visited.",
+      "artifacts": [
+        "Quick capture",
+        "Photos & notes",
+        "Receipts"
+      ]
+    },
+    "remember": {
+      "name": "Remember",
+      "tagline": "Relive the trip you took",
+      "intent": "Your post-trip keepsake: everything you logged becomes a journal and canvas you can revisit and share — the memory you keep.",
+      "artifacts": [
+        "Trip journal",
+        "Keepsake canvas",
+        "Photo timeline"
+      ],
+      "canvas_hint": "Your trip journal and keepsake canvas will live here."
+    },
+    "reflect": {
+      "name": "Reflect",
+      "tagline": "Learn, share and reuse",
+      "intent": "Capture what worked, recommend to others, and save reusable templates that seed your next idea — closing the loop.",
+      "artifacts": [
+        "Trip review",
+        "Recommendations",
+        "Reusable templates"
+      ]
+    }
+  },
   "auth": {
-    "welcome": "Bienvenue sur TRIP",
-    "welcome_desc": "Vos points d'intérêts enregistrés. Vos voyages planifiés.",
+    "welcome": "Bienvenue sur Discoveroo",
+    "welcome_desc": "Votre compagnon de voyage, de l’idée aux souvenirs",
     "invited": "Vous avez été invité(e) à vous inscrire",
     "signin": "Se connecter",
     "signin_desc": "Entrez vos identifiants pour continuer",
@@ -140,7 +246,7 @@
     "settings_desc": "Personnalisez votre expérience",
     "dark_mode": "Mode sombre",
     "language": "Changer de langue",
-    "github": "Github TRIP",
+    "github": "Github Discoveroo",
     "logout": "Se déconnecter",
     "about": "À propos",
     "account": "Compte",
@@ -152,10 +258,10 @@
     "up_to_date": "À jour !",
     "new_version": "Nouvelle version disponible !",
     "latest_version": "Dernière version",
-    "running_latest": "Vous utilisez la dernière version de TRIP",
+    "running_latest": "Vous utilisez la dernière version de Discoveroo",
     "ensure_latest": "Assurez-vous d'utiliser la dernière version",
     "documentation": "Documentation",
-    "documentation_desc": "Apprenez à utiliser TRIP",
+    "documentation_desc": "Apprenez à utiliser Discoveroo",
     "security": "Sécurité",
     "update_password": "Mettre à jour le mot de passe",
     "update_password_desc": "Mettez à jour votre mot de passe, gérez l'A2F",
@@ -166,7 +272,7 @@
     "disable_totp": "Êtes-vous sûr de vouloir désactiver le TOTP ?",
     "api_key": "Clé API",
     "api_key_desc": "Utilisez-la pour vous authentifier dans vos scripts",
-    "trip_api_key": "Clé API TRIP",
+    "trip_api_key": "Clé API Discoveroo",
     "remove_token": "Supprimer votre jeton API ?",
     "provider": "Fournisseur de carte",
     "provider_desc": "Sélectionnez le fournisseur de carte par défaut",
@@ -209,14 +315,14 @@
     "backups": "Sauvegardes",
     "backups_desc": "Créer une sauvegarde pour protéger vos données",
     "no_backups": "Aucune sauvegarde pour le moment",
-    "no_backups_desc": "Créez une sauvegarde pour protéger les données de TRIP",
+    "no_backups_desc": "Créez une sauvegarde pour protéger les données de Discoveroo",
     "data_export": "Exporter vos données",
     "processing": "Traitement en cours...",
     "starting": "Démarrage...",
     "failed": "Échec",
     "administration": "Administration",
     "admin": "Admin",
-    "admin_desc": "Administrer TRIP",
+    "admin_desc": "Administrer Discoveroo",
     "config": "Configuration",
     "defaults": "Valeurs par défaut",
     "users": "Utilisateurs",
@@ -247,7 +353,7 @@
     "oidc_client_secret": "Client Secret",
     "oidc_redirect_uri": "Redirect URI",
     "full_backups": "Sauvegardes complètes",
-    "full_backups_desc": "Inclut la base de données SQLite et toutes les ressources TRIP",
+    "full_backups_desc": "Inclut la base de données SQLite et toutes les ressources Discoveroo",
     "handle_with_care": "Manipuler avec précaution",
     "reset_password": "Réinitialiser le mot de passe",
     "reset_password_message": "Réinitialiser le mot de passe de {{name}} ? Un mot de passe temporaire sera affiché.",
@@ -288,8 +394,8 @@
     }
   },
   "support": {
-    "support": "Soutenir TRIP",
-    "support_desc": "TRIP est gratuit et maintenu grâce au soutien de la communauté. Envisagez de soutenir son développement en ",
+    "support": "Soutenir Discoveroo",
+    "support_desc": "Discoveroo est gratuit et maintenu grâce au soutien de la communauté. Envisagez de soutenir son développement en ",
     "support_desc_coffee": "m'offrant un café",
     "support_desc_thankyou": "Merci ! 💖",
     "support_btn": "Soutenir",
@@ -634,7 +740,7 @@
     },
     "totp": {
       "instruction": "Entrez votre code TOTP pour continuer",
-      "msg": "Ceci est votre clé API TRIP, sauvegardez-la maintenant car vous ne pourrez plus la voir",
+      "msg": "Ceci est votre clé API Discoveroo, sauvegardez-la maintenant car vous ne pourrez plus la voir",
       "verify": "Vérifier"
     }
   },

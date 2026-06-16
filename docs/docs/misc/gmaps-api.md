@@ -26,7 +26,7 @@ The steps are pretty straigtforward:
 Optionally restrict your API Key to your IP/domain for security
 :::
 
-- Step 4: Use the API Key in TRIP
+- Step 4: Use the API Key in Discoveroo
   Add the API key in your [Settings - Account](../map-tracker/settings#account).
 
 :::important

@@ -14,10 +14,10 @@ A Google API Key is required. See [Setup Google Maps API Key](../misc/gmaps-api.
 :::
 
 :::tip[JSON IMPORT]
-To import places from a JSON file, you must script the import. See [TRIP Api - place creation](/docs/trip-api/place-creation)
+To import places from a JSON file, you must script the import. See [Discoveroo Api - place creation](/docs/trip-api/place-creation)
 :::
 
-When migrating to TRIP, several import options are available:
+When migrating to Discoveroo, several import options are available:
 
 - Import saved POI lists using _Google Takeout ([Saved](https://takeout.google.com/takeout/custom/saved))_
 - Import MyMaps using _Google Takeout ([MyMaps](https://takeout.google.com/takeout/custom/mymaps))_
@@ -32,7 +32,7 @@ When migrating to TRIP, several import options are available:
 In Google Takeout, select the option options called _Saved_, reference [https://takeout.google.com/takeout/custom/saved](https://takeout.google.com/takeout/custom/saved).
 :::
 
-Export your saved lists from Google as CSV files, then import them into TRIP to automatically add your places.
+Export your saved lists from Google as CSV files, then import them into Discoveroo to automatically add your places.
 
 :::warning
 Most fields are mapped and inferred automatically, but some categories will need manual assignment during import. This is a straightforward process.
@@ -44,7 +44,7 @@ Most fields are mapped and inferred automatically, but some categories will need
 In Google Takeout, select the option options called _MyMaps_, reference [https://takeout.google.com/takeout/custom/mymaps](https://takeout.google.com/takeout/custom/mymaps).
 :::
 
-Export your MyMaps maps into KMZ files, then import them into TRIP to automatically add your POIs.
+Export your MyMaps maps into KMZ files, then import them into Discoveroo to automatically add your POIs.
 
 :::warning
 Most fields are mapped and inferred automatically, but some categories will need manual assignment during import. This is a straightforward process.

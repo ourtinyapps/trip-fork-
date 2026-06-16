@@ -1,16 +1,16 @@
 ---
 sidebar_position: 2
-description: Creating a place using the TRIP API
+description: Creating a place using the Discoveroo API
 ---
 
 # Places - Creation
 
 :::warning
-You must have your [TRIP API Key](generating-api-key).
+You must have your [Discoveroo API Key](generating-api-key).
 :::
 
 You can create a place using the URL `/api/by_token/place` and the method `POST`.  
-Your TRIP API Key must be set in the headers: `X-Api-Token: <key>`.  
+Your Discoveroo API Key must be set in the headers: `X-Api-Token: <key>`.  
 The body must contain the place.
 
 | Method |          URL          |        Header        |   Body    |

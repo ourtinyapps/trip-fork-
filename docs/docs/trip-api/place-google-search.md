@@ -1,16 +1,16 @@
 ---
 sidebar_position: 3
-description: Creating a place using the TRIP API and Google API
+description: Creating a place using the Discoveroo API and Google API
 ---
 
 # Places - Creation using Google
 
 :::warning
-You must have your [TRIP API Key](generating-api-key) and your account should have a [Google API Key](/docs/map-tracker/settings#account) set to continue.
+You must have your [Discoveroo API Key](generating-api-key) and your account should have a [Google API Key](/docs/map-tracker/settings#account) set to continue.
 :::
 
 You can create a place resolved by Google using the URL `/api/by_token/google-search` and the method `POST`.  
-Your TRIP API Key must be set in the headers: `X-Api-Token: <key>`.
+Your Discoveroo API Key must be set in the headers: `X-Api-Token: <key>`.
 
 | Method |              URL              |        Header        |   Body    |
 | :----: | :---------------------------: | :------------------: | :-------: |

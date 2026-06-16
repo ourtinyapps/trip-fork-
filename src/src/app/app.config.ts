@@ -2,7 +2,7 @@ import { ApplicationConfig, provideZoneChangeDetection, isDevMode, provideAppIni
 import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
 import { providePrimeNG } from 'primeng/config';
-import { TripThemePreset } from '../mytheme';
+import { DiscoverooThemePreset } from '../mytheme';
 import { MessageService } from 'primeng/api';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { Interceptor } from './services/interceptor.service';
@@ -23,7 +23,7 @@ export const appConfig: ApplicationConfig = {
         firstDayOfWeek: 1,
       },
       theme: {
-        preset: TripThemePreset,
+        preset: DiscoverooThemePreset,
         options: { darkModeSelector: '.dark' },
       },
     }),

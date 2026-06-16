@@ -8,8 +8,8 @@ RUN npm run build
 
 # Server
 FROM python:3.12-slim
-LABEL maintainer="github.com/itskovacs"
-LABEL description="Minimalist POI Map Tracker and Trip Planner"
+LABEL maintainer="github.com/ourtinyapps"
+LABEL description="Discoveroo — your travel companion, from idea to memories"
 WORKDIR /app
 COPY backend .
 RUN pip install --no-cache-dir -r trip/requirements.txt

@@ -11,7 +11,7 @@ type FeatureItem = {
 
 const FeatureList: FeatureItem[] = [
   {
-    title: "Welcome to TRIP documentation",
+    title: "Welcome to Discoveroo documentation",
     img: "/trip/img/TRIP_192.png",
     description: (
       <>

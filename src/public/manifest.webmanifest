@@ -1,8 +1,8 @@
 {
-  "name": "TRIP",
-  "short_name": "TRIP",
-  "description": "Tourism and Recreational Interest Points",
-  "theme_color": "#1E293B",
+  "name": "Discoveroo",
+  "short_name": "Discoveroo",
+  "description": "Your travel companion, from idea to memories",
+  "theme_color": "#115e59",
   "background_color": "#ffffff",
   "display": "standalone",
   "scope": "./",

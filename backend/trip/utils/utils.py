@@ -81,7 +81,7 @@ def remove_image(filename: str):
 
 async def httpx_get(link: str) -> dict:
     headers = {
-        "User-Agent": "Mozilla/5.0 (compatible; TRIP/1 PyJWKClient; +https://github.com/itskovacs/trip)",
+        "User-Agent": "Mozilla/5.0 (compatible; Discoveroo/1 PyJWKClient; +https://github.com/ourtinyapps/trip-fork-)",
         "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
         "Accept-Language": "en-US,en;q=0.5",
         "Referer": link,
@@ -101,7 +101,7 @@ async def download_file(link: str) -> tuple[str, int]:
         raise HTTPException(status_code=400, detail="Bad Request")
 
     headers = {
-        "User-Agent": "Mozilla/5.0 (compatible; TRIP/1 PyJWKClient; +https://github.com/itskovacs/trip)",
+        "User-Agent": "Mozilla/5.0 (compatible; Discoveroo/1 PyJWKClient; +https://github.com/ourtinyapps/trip-fork-)",
         "Accept": "image/*",
         "Accept-Language": "en-US,en;q=0.5",
         "Referer": link,
@@ -131,7 +131,7 @@ async def download_file(link: str) -> tuple[str, int]:
 
 
 async def check_update():
-    url = "https://api.github.com/repos/itskovacs/trip/releases/latest"
+    url = "https://api.github.com/repos/ourtinyapps/trip-fork-/releases/latest"
     try:
         async with httpx.AsyncClient(follow_redirects=True, timeout=5) as client:
             response = await client.get(url)

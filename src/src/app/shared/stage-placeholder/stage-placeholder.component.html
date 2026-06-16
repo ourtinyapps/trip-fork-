@@ -1,0 +1,51 @@
+<ng-container *transloco="let t">
+  <div class="flex justify-center"
+    [class.min-h-screen]="!compact"
+    [class.items-center]="!compact"
+    [class.p-4]="!compact">
+    <div
+      class="w-full max-w-2xl bg-white/70 dark:bg-primary-900/70 backdrop-blur-xl rounded-2xl shadow-lg shadow-black/5 p-6 sm:p-8">
+      <div class="flex items-center gap-4">
+        <div
+          class="w-12 h-12 rounded-xl flex items-center justify-center bg-primary-100 dark:bg-primary-800 flex-none">
+          <i class="pi {{ icon }} text-xl text-primary-700 dark:text-primary-200"></i>
+        </div>
+        <div class="min-w-0">
+          <h2 class="text-xl font-bold text-primary-900 dark:text-white">{{ t('lifecycle.' + stageKey + '.name') }}</h2>
+          <p class="text-sm text-primary-500 dark:text-primary-400">{{ t('lifecycle.' + stageKey + '.tagline') }}</p>
+        </div>
+      </div>
+
+      <p class="mt-5 text-sm leading-relaxed text-primary-700 dark:text-primary-300">
+        {{ t('lifecycle.' + stageKey + '.intent') }}
+      </p>
+
+      <div class="mt-5">
+        <p class="text-xs font-semibold uppercase tracking-wide text-primary-400 dark:text-primary-500 mb-2">
+          {{ t('lifecycle.planned') }}
+        </p>
+        <ul class="space-y-2">
+          @for (item of asArray(t('lifecycle.' + stageKey + '.artifacts')); track item) {
+          <li class="flex items-start gap-2 text-sm text-primary-700 dark:text-primary-300">
+            <i class="pi pi-circle-fill text-[6px] mt-1.5 text-primary-400 flex-none"></i>
+            <span>{{ item }}</span>
+          </li>
+          }
+        </ul>
+      </div>
+
+      @if (stageKey === 'remember') {
+      <!-- journal-canvas mount point: replace this block with the keepsake/canvas feature -->
+      <div
+        class="mt-6 rounded-xl border border-dashed border-primary-300 dark:border-primary-700 p-6 text-center">
+        <i class="pi pi-images text-2xl text-primary-400 dark:text-primary-500"></i>
+        <p class="mt-2 text-sm text-primary-500 dark:text-primary-400">{{ t('lifecycle.remember.canvas_hint') }}</p>
+      </div>
+      }
+
+      <div class="mt-6 flex items-center gap-2">
+        <p-button [label]="t('lifecycle.coming_soon')" icon="pi pi-clock" size="small" [disabled]="true" />
+      </div>
+    </div>
+  </div>
+</ng-container>

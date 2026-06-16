@@ -35,7 +35,7 @@ const TRIP_SUPPORTED = 'TRIP_SUPPORT_DONE';
             </div>
             <div class="flex items-center justify-between gap-2 mt-1">
               <p-button [label]="t('not_now')" size="small" text severity="secondary" (click)="dismiss()" />
-              <a href="https://ko-fi.com/itskovacs" target="_blank" rel="noopener noreferrer">
+              <a href="https://ko-fi.com/ourtinyapps" target="_blank" rel="noopener noreferrer">
                 <p-button
                   [label]="t('support_btn')"
                   size="small"

@@ -17,7 +17,7 @@ Changes you make will only affect your personal account and will be applied i
 
 <img src="/trip/img/settings_about.png" alt="About tab" style={{ width: '400px', float: 'right', marginLeft: '1rem', marginTop: '-2rem' }} />
 
-**About** section has shortcuts to documentation, to contribution to support TRIP development, to the data tab or to the [admin UI](settings-admin) (if user is admin).
+**About** section has shortcuts to documentation, to contribution to support Discoveroo development, to the data tab or to the [admin UI](settings-admin) (if user is admin).
 
 **Language** can be updated using the world globe button.
 
@@ -34,7 +34,7 @@ When toggling dark mode, if the map tile provider wasn't changed manually, it wi
 The **Account** section handle two topics: **Security** and **Integrations**.
 
 - Update your password, enable Two-Factor Authentication (TOTP) for enhanced security.
-- Select your default provider, set your Google API Key to access Google API features within the app, and generate your [TRIP API Key](/docs/trip-api/generating-api-key) to script some tasks.
+- Select your default provider, set your Google API Key to access Google API features within the app, and generate your [Discoveroo API Key](/docs/trip-api/generating-api-key) to script some tasks.
 
 <br />
 

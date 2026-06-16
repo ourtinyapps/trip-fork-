@@ -17,7 +17,7 @@ Modify what is between `< >`
 You can create a full backup archive in the [admin](/docs/map-tracker/settings-admin#data) interface. User-scoped backup can be created and restored using the [settings interface](/docs/map-tracker/settings#data).
 :::
 
-TRIP stores data in the `storage` directory by default, including a SQLite database and related folders.
+Discoveroo stores data in the `storage` directory by default, including a SQLite database and related folders.
 
 ## Backup
 
@@ -26,7 +26,7 @@ To back up your data, follow these simple steps:
 1. **Stop the container**
 
 ```bash
-# Look for TRIP container
+# Look for Discoveroo container
 $ docker ps
 
 $ docker stop <trip_container_id>

@@ -16,8 +16,8 @@ Please be respectful and constructive in all interactions. We are all humans con
 ## Workflow
 
 To avoid wasted effort, please follow this process before writing code:
-- **Features**: Start a [Discussion](https://github.com/itskovacs/trip/discussions) first. This ensures we align on scope and design before you invest time.
-- **Bugs**: Open an [Issue](https://github.com/itskovacs/trip/issues).
+- **Features**: Start a [Discussion](https://github.com/ourtinyapps/trip-fork-/discussions) first. This ensures we align on scope and design before you invest time.
+- **Bugs**: Open an [Issue](https://github.com/ourtinyapps/trip-fork-/issues).
 - **Implementation**: When opening an issue or discussion, fill the *Could you implement/fix it* dropdown.
 - **Picking up tasks**: If you want to work on an existing item, comment on the thread to let me know you could work on it and briefly explain how you could implement it.
 
@@ -32,4 +32,4 @@ To avoid wasted effort, please follow this process before writing code:
 
 ## Security
 
-For security reports, please refer to [SECURITY.md](https://github.com/itskovacs/trip/blob/main/SECURITY.md).
+For security reports, please refer to [SECURITY.md](https://github.com/ourtinyapps/trip-fork-/blob/main/SECURITY.md).

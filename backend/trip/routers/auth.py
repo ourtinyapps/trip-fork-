@@ -76,7 +76,7 @@ async def oidc_login(
     jwks_client = jwt.PyJWKClient(
         jwks_uri,
         headers={
-            "User-Agent": "Mozilla/5.0 (compatible; TRIP/1 PyJWKClient; +https://github.com/itskovacs/trip)",
+            "User-Agent": "Mozilla/5.0 (compatible; Discoveroo/1 PyJWKClient; +https://github.com/ourtinyapps/trip-fork-)",
             "Accept": "application/json",
         },
     )

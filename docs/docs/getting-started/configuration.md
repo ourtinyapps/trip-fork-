@@ -1,6 +1,6 @@
 ---
 sidebar_position: 2
-description: Configure TRIP
+description: Configure Discoveroo
 ---
 
 # Configuration
@@ -46,8 +46,8 @@ You can configure the default values for new users with the following settings: 
 
 - `DEFAULT_TILE`: default map tile layer URL
 - `DEFAULT_CURRENCY`: default currency symbol
-- `DEFAULT_MAP_LAT`: default latitude when opening TRIP
-- `DEFAULT_MAP_LNG`: default longitude when opening TRIP
+- `DEFAULT_MAP_LAT`: default latitude when opening Discoveroo
+- `DEFAULT_MAP_LNG`: default longitude when opening Discoveroo
 
 :::warning
 Changing these values does not update settings for existing users, it only affects new users.
@@ -67,7 +67,7 @@ ATTACHMENT_MAX_SIZE=10485760 # 10 MB
 
 ### Files and folders
 
-Inside your `storage` directory, TRIP uses 4 folders: `attachments`, `backups`, `assets`, `frontend` and one file `trip.sqlite`. Their path can be changed if needed:
+Inside your `storage` directory, Discoveroo uses 4 folders: `attachments`, `backups`, `assets`, `frontend` and one file `trip.sqlite`. Their path can be changed if needed:
 
 ```yaml title="storage/config.env"
 ATTACHMENTS_FOLDER="storage/attachments"
@@ -113,7 +113,7 @@ The key `REGISTER_ENABLE` can be configured to `false` to disable registration.
 One way to check if you're concerned by this is simply doing the following and checking the result:
 
 ```dockerfile
-$ docker run --rm -it ghcr.io/itskovacs/trip:1 /bin/bash
+$ docker run --rm -it ghcr.io/ourtinyapps/trip-fork-:1 /bin/bash
 $ python3
 >>> import httpx
 >>> httpx.get("https://sso.yourdomain.lan/")
@@ -123,17 +123,17 @@ In case you're facing this issue, it's likely due to the fact that the container
 
 To fix this, I recommend you to build your own image with the certificate, based on the latest package.
 
-Pull the latest TRIP image.
+Pull the latest Discoveroo image.
 
 ```bash
-docker pull ghcr.io/itskovacs/trip:1
+docker pull ghcr.io/ourtinyapps/trip-fork-:1
 ```
 
-Create a file named `Dockerfile` in your TRIP directory to copy your CA certificate in a custom TRIP image.
+Create a file named `Dockerfile` in your Discoveroo directory to copy your CA certificate in a custom Discoveroo image.
 
 ```
-# Use latest TRIP image
-FROM ghcr.io/itskovacs/trip:1
+# Use latest Discoveroo image
+FROM ghcr.io/ourtinyapps/trip-fork-:1
 
 # Copy your CA certificate file in the image. Replace myCA.crt with your certificate name.
 COPY myCA.crt /usr/local/share/ca-certificates/
@@ -146,17 +146,17 @@ Then, simply build the image:
 docker build -t trip-custom-cert .
 ```
 
-When you want to run TRIP, you just have to use your newly created image `trip-custom-cert`:
+When you want to run Discoveroo, you just have to use your newly created image `trip-custom-cert`:
 
 ```bash
 docker run -p 8080:8000 -v ./storage:/app/storage trip-custom-cert
 ```
 
 :::note
-On TRIP update, simply re-create your custom image:
+On Discoveroo update, simply re-create your custom image:
 
 ```
-docker pull ghcr.io/itskovacs/trip:1
+docker pull ghcr.io/ourtinyapps/trip-fork-:1
 docker build -t trip-custom-cert .
 ```
 

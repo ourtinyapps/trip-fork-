@@ -44,7 +44,7 @@ version: "3.9"
 services:
   trip:
     container_name: trip
-    image: ghcr.io/itskovacs/trip:1
+    image: ghcr.io/ourtinyapps/trip-fork-:1
     user: 1000:1000 # Adjust to your account PUID:PGID
     security_opt:
       - no-new-privileges:true
@@ -65,7 +65,7 @@ services:
 2. Fill out the following fields:
 
 - **Name**: `trip`
-- **Image**: `ghcr.io/itskovacs/trip:1`
+- **Image**: `ghcr.io/ourtinyapps/trip-fork-:1`
 - **Port mapping**: `8080` → `8000`
 - **Volume mapping**:
   - Host: `/volume1/docker/trip-storage` (adjust to storage dir)
@@ -84,12 +84,12 @@ Open a browser and go to:
 <YOUR_NAS>:8080
 ```
 
-You should see the TRIP web interface.
+You should see the Discoveroo web interface.
 
 ## Step 4: Optional Configuration
 
 :::note
-TRIP supports advanced configuration via a `config.env` file or environment variables. See [Configuration](/docs/getting-started/configuration) for details.
+Discoveroo supports advanced configuration via a `config.env` file or environment variables. See [Configuration](/docs/getting-started/configuration) for details.
 :::
 
 For your Synology, you can either:

@@ -3,16 +3,16 @@ import type { Config } from "@docusaurus/types";
 import type * as Preset from "@docusaurus/preset-classic";
 
 const config: Config = {
-  title: "TRIP",
-  tagline: "Minimalist POI Map Tracker and Trip Planner",
+  title: "Discoveroo",
+  tagline: "Your travel companion, from idea to memories",
   favicon: "img/favicon.png",
   future: {
     v4: true,
   },
-  url: "https://itskovacs.github.io",
-  baseUrl: "/trip/",
-  organizationName: "itskovacs",
-  projectName: "trip",
+  url: "https://ourtinyapps.github.io",
+  baseUrl: "/trip-fork-/",
+  organizationName: "ourtinyapps",
+  projectName: "trip-fork-",
   onBrokenLinks: "throw",
   i18n: {
     defaultLocale: "en",
@@ -37,9 +37,9 @@ const config: Config = {
       respectPrefersColorScheme: true,
     },
     navbar: {
-      title: "TRIP",
+      title: "Discoveroo",
       logo: {
-        alt: "TRIP Logo",
+        alt: "Discoveroo Logo",
         src: "img/favicon.png",
       },
       items: [
@@ -50,7 +50,7 @@ const config: Config = {
           label: "Documentation",
         },
         {
-          href: "https://github.com/itskovacs/trip",
+          href: "https://github.com/ourtinyapps/trip-fork-",
           className: "header-github-link",
           position: "right",
           ariaLabel: "GitHub repository",

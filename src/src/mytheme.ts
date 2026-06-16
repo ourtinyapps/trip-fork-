@@ -1,7 +1,7 @@
 import Aura from '@primeuix/themes/aura';
 import { definePreset } from '@primeuix/themes';
 
-export const TripThemePreset = definePreset(Aura, {
+export const DiscoverooThemePreset = definePreset(Aura, {
   semantic: {
     primary: {
       50: '{zinc.50}',
