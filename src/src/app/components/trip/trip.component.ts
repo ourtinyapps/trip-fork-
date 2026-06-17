@@ -85,6 +85,9 @@ import { TripBookingModalComponent } from '../../modals/trip-booking-modal/trip-
 import { PlaceListItemComponent } from '../../shared/place-list-item/place-list-item.component';
 import { RouteManagerService } from '../../services/route-manager.service';
 import { TripPrettyPrintModalComponent } from '../../modals/trip-pretty-print-modal/trip-pretty-print-modal.component';
+import { TripJournalModalComponent } from '../../modals/trip-journal-modal/trip-journal-modal.component';
+import { TripStepperComponent } from '../../shared/trip-stepper/trip-stepper.component';
+import { StagePlaceholderComponent } from '../../shared/stage-placeholder/stage-placeholder.component';
 import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 
 const HIGHLIGHT_COLORS = [
@@ -129,6 +132,7 @@ const HIGHLIGHT_COLORS = [
     PlaceListItemComponent,
     ToggleButtonModule,
     TranslocoDirective,
+    TripStepperComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './trip.component.html',
@@ -961,6 +965,13 @@ export class TripComponent implements AfterViewInit, OnDestroy {
           icon: 'pi pi-briefcase',
           command: () => {
             this.openPackingList();
+          },
+        },
+        {
+          label: this.translocoService.translate('lifecycle.remember.name'),
+          icon: 'pi pi-book',
+          command: () => {
+            this.openTripJournalModal();
           },
         },
       ],
@@ -2532,6 +2543,55 @@ export class TripComponent implements AfterViewInit, OnDestroy {
             },
           });
       },
+    });
+  }
+
+  onStageSelected(stage: string) {
+    switch (stage) {
+      case 'prepare':
+        this.openPackingList();
+        break;
+      case 'reflect':
+        this.openTripNotesModal();
+        break;
+      case 'remember':
+        this.openTripJournalModal();
+        break;
+      case 'plan':
+        // The trip view is itself the planning surface.
+        break;
+      default:
+        // decide, book, travel, log: not built yet -> show the stage placeholder.
+        this.openStagePlaceholder(stage);
+        break;
+    }
+  }
+
+  openStagePlaceholder(stage: string) {
+    this.dialogService.open(StagePlaceholderComponent, {
+      header: this.translocoService.translate('lifecycle.' + stage + '.name'),
+      modal: true,
+      closable: true,
+      dismissableMask: true,
+      draggable: false,
+      resizable: false,
+      width: '32rem',
+      breakpoints: { '640px': '90vw' },
+      data: { stage, compact: true },
+    });
+  }
+
+  openTripJournalModal() {
+    this.dialogService.open(TripJournalModalComponent, {
+      header: this.translocoService.translate('lifecycle.remember.name'),
+      modal: true,
+      closable: true,
+      dismissableMask: false,
+      draggable: false,
+      resizable: false,
+      width: '40rem',
+      breakpoints: { '640px': '95vw' },
+      data: this.trip(),
     });
   }
 

@@ -7,6 +7,7 @@ import { Info } from '../types/info';
 import { Backup, ImportResponse, Settings } from '../types/settings';
 import {
   ChecklistItem,
+  JournalEntry,
   PackingItem,
   SharedTripDetails,
   Trip,
@@ -227,6 +228,29 @@ export class ApiService {
 
   deletePackingItem(tripId: number, p_id: number): Observable<null> {
     return this.httpClient.delete<null>(`${this.apiBaseUrl}/trips/${tripId}/packing/${p_id}`);
+  }
+
+  getTripJournal(tripId: number): Observable<JournalEntry[]> {
+    return this.httpClient.get<JournalEntry[]>(`${this.apiBaseUrl}/trips/${tripId}/journal`);
+  }
+
+  postTripJournalEntry(tripId: number, entry: Partial<JournalEntry>): Observable<JournalEntry> {
+    return this.httpClient.post<JournalEntry>(`${this.apiBaseUrl}/trips/${tripId}/journal`, entry);
+  }
+
+  putTripJournalEntry(
+    tripId: number,
+    entryId: number,
+    entry: Partial<JournalEntry>,
+  ): Observable<JournalEntry> {
+    return this.httpClient.put<JournalEntry>(
+      `${this.apiBaseUrl}/trips/${tripId}/journal/${entryId}`,
+      entry,
+    );
+  }
+
+  deleteTripJournalEntry(tripId: number, entryId: number): Observable<null> {
+    return this.httpClient.delete<null>(`${this.apiBaseUrl}/trips/${tripId}/journal/${entryId}`);
   }
 
   getChecklist(tripId: number): Observable<ChecklistItem[]> {

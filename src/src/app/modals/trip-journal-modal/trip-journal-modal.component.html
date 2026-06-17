@@ -1,0 +1,95 @@
+<ng-container *transloco="let t">
+  <div class="flex flex-col gap-4">
+    <!-- Add / toolbar -->
+    @if (!formOpen()) {
+    <div class="flex items-center justify-between gap-2">
+      <p class="text-sm text-primary-500 dark:text-primary-400">{{ t('journal.subtitle') }}</p>
+      <p-button size="small" icon="pi pi-plus" [label]="t('journal.add')" (click)="openNew()" />
+    </div>
+    }
+
+    <!-- Entry form -->
+    @if (formOpen()) {
+    <form [formGroup]="form" (ngSubmit)="save()"
+      class="flex flex-col gap-3 rounded-xl border border-primary-200 dark:border-primary-700 p-4 bg-primary-50/50 dark:bg-primary-900/30">
+      <div class="flex flex-col sm:flex-row gap-3">
+        <input pInputText type="text" formControlName="title" [placeholder]="t('journal.title_ph')"
+          class="flex-1" />
+        <input pInputText type="date" formControlName="dt" class="sm:w-44" />
+      </div>
+
+      <textarea formControlName="text" rows="4" [placeholder]="t('journal.text_ph')"
+        class="w-full rounded-lg border border-primary-300 dark:border-primary-700 bg-white dark:bg-primary-950 p-3 text-sm text-primary-900 dark:text-primary-100 focus:outline-none focus:ring-2 focus:ring-primary-400"></textarea>
+
+      <!-- Image -->
+      <div class="flex items-center gap-3">
+        @if (previewImage()) {
+        <img [src]="previewImage()" alt="" class="w-20 h-20 object-cover rounded-lg" />
+        }
+        <label
+          class="cursor-pointer inline-flex items-center gap-2 text-sm text-primary-600 dark:text-primary-300 hover:underline">
+          <i class="pi pi-image"></i>{{ previewImage() ? t('journal.change_photo') : t('journal.add_photo') }}
+          <input type="file" accept="image/*" class="hidden" (change)="onFileSelected($event)" />
+        </label>
+        @if (previewImage()) {
+        <p-button size="small" text severity="secondary" icon="pi pi-times" (click)="clearImage()" />
+        }
+      </div>
+
+      <div class="flex items-center justify-end gap-2">
+        <p-button size="small" text severity="secondary" [label]="t('common.actions.cancel')"
+          (click)="cancelEdit()" type="button" />
+        <p-button size="small" icon="pi pi-check" [label]="t('common.actions.save')" type="submit"
+          [loading]="saving()" [disabled]="form.invalid" />
+      </div>
+    </form>
+    }
+
+    <!-- Timeline -->
+    @if (loading()) {
+    <p-skeleton height="6rem" />
+    <p-skeleton height="6rem" />
+    } @else if (!entries().length && !formOpen()) {
+    <div class="text-center py-10">
+      <i class="pi pi-book text-3xl text-primary-300 dark:text-primary-600"></i>
+      <p class="mt-2 text-sm text-primary-500 dark:text-primary-400">{{ t('journal.empty') }}</p>
+    </div>
+    } @else {
+    <div class="flex flex-col gap-3 max-h-[55vh] overflow-y-auto pr-1">
+      @for (entry of entries(); track entry.id) {
+      <div
+        class="flex gap-3 rounded-xl border border-primary-200/70 dark:border-primary-700/70 bg-white/60 dark:bg-primary-900/40 overflow-hidden">
+        @if (entry.image) {
+        <img [src]="entry.image" alt="" class="w-24 sm:w-32 object-cover flex-none" />
+        }
+        <div class="flex-1 min-w-0 p-3">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              @if (entry.title) {
+              <h4 class="font-semibold text-primary-900 dark:text-white truncate">{{ entry.title }}</h4>
+              }
+              @if (entry.dt) {
+              <p class="text-xs text-primary-400 dark:text-primary-500">{{ entry.dt }}</p>
+              }
+            </div>
+            <div class="flex items-center gap-1 flex-none">
+              @if (pendingDeleteId() === entry.id) {
+              <p-button size="small" text severity="danger" icon="pi pi-check" (click)="remove(entry)" />
+              <p-button size="small" text severity="secondary" icon="pi pi-times" (click)="cancelDelete()" />
+              } @else {
+              <p-button size="small" text severity="secondary" icon="pi pi-pencil" (click)="edit(entry)" />
+              <p-button size="small" text severity="danger" icon="pi pi-trash" (click)="confirmDelete(entry)" />
+              }
+            </div>
+          </div>
+          @if (entry.text) {
+          <p class="mt-1 text-sm text-primary-700 dark:text-primary-300 whitespace-pre-line break-words"
+            [innerHTML]="entry.text | linkify"></p>
+          }
+        </div>
+      </div>
+      }
+    </div>
+    }
+  </div>
+</ng-container>

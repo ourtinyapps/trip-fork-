@@ -1,4 +1,13 @@
 {
+  "journal": {
+    "subtitle": "Your memories from this trip",
+    "add": "Add memory",
+    "title_ph": "Title (optional)",
+    "text_ph": "What happened? What do you want to remember?",
+    "add_photo": "Add photo",
+    "change_photo": "Change photo",
+    "empty": "No memories yet. Add your first one to start your trip journal."
+  },
   "lifecycle": {
     "title": "Discoveroo",
     "coming_soon": "Coming soon",

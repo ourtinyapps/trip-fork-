@@ -1,5 +1,6 @@
 import { Component, Input, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { DynamicDialogConfig } from 'primeng/dynamicdialog';
 import { TranslocoModule } from '@jsverse/transloco';
 import { ButtonModule } from 'primeng/button';
 
@@ -23,6 +24,15 @@ export class StagePlaceholderComponent {
 
   @Input() stage?: string;
   @Input() compact = false;
+
+  constructor() {
+    // When opened in a dialog (DialogService), config carries stage/compact.
+    const cfg = inject(DynamicDialogConfig, { optional: true });
+    if (cfg?.data) {
+      if (cfg.data.stage) this.stage = cfg.data.stage;
+      if (cfg.data.compact !== undefined) this.compact = cfg.data.compact;
+    }
+  }
 
   private static readonly ICONS: Record<string, string> = {
     dream: 'pi-cloud',

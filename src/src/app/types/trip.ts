@@ -142,6 +142,17 @@ export interface ChecklistItem {
   checked?: boolean;
 }
 
+export interface JournalEntry {
+  id: number;
+  title?: string | null;
+  text?: string | null;
+  dt?: string | null;
+  image?: string | null;
+  image_id?: number | null;
+  created_at?: string;
+  created_by?: string | null;
+}
+
 export interface PrintOptions {
   days: Set<number>;
   props: Set<string>;

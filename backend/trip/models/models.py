@@ -226,6 +226,7 @@ class Image(ImageBase, table=True):
     places: list["Place"] = Relationship(back_populates="image")
     trips: list["Trip"] = Relationship(back_populates="image")
     tripitems: list["TripItem"] = Relationship(back_populates="image")
+    journal_entries: list["TripJournalEntry"] = Relationship(back_populates="image")
 
 
 @event.listens_for(Image, "after_delete")
@@ -584,6 +585,7 @@ class Trip(TripBase, table=True):
     checklist_items: list["TripChecklistItem"] = Relationship(back_populates="trip", cascade_delete=True)
     memberships: list["TripMember"] = Relationship(back_populates="trip", cascade_delete=True)
     attachments: list["TripAttachment"] = Relationship(back_populates="trip", cascade_delete=True)
+    journal_entries: list["TripJournalEntry"] = Relationship(back_populates="trip", cascade_delete=True)
 
 
 class TripCreate(TripBase):
@@ -1039,4 +1041,51 @@ class TripAttachmentRead(TripAttachmentBase):
             file_size=obj.file_size,
             uploaded_by=obj.uploaded_by,
             stored_filename=obj.stored_filename,
+        )
+
+
+class TripJournalEntryBase(SQLModel):
+    title: str | None = None
+    text: str | None = None
+    dt: date | None = None
+
+
+class TripJournalEntry(TripJournalEntryBase, table=True):
+    id: int | None = Field(default=None, primary_key=True)
+    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
+    created_by: str | None = Field(default=None, foreign_key="user.username", ondelete="SET NULL")
+
+    trip_id: int = Field(foreign_key="trip.id", ondelete="CASCADE", index=True)
+    trip: Trip | None = Relationship(back_populates="journal_entries")
+
+    image_id: int | None = Field(default=None, foreign_key="image.id", ondelete="CASCADE")
+    image: Image | None = Relationship(back_populates="journal_entries")
+
+
+class TripJournalEntryCreate(TripJournalEntryBase):
+    image: str | None = None
+
+
+class TripJournalEntryUpdate(TripJournalEntryBase):
+    image: str | None = None
+
+
+class TripJournalEntryRead(TripJournalEntryBase):
+    id: int
+    image: str | None
+    image_id: int | None
+    created_at: datetime
+    created_by: str | None
+
+    @classmethod
+    def serialize(cls, obj: TripJournalEntry) -> "TripJournalEntryRead":
+        return cls(
+            id=obj.id,
+            title=obj.title,
+            text=obj.text,
+            dt=obj.dt,
+            image=_prefix_assets_url(obj.image.filename) if obj.image else None,
+            image_id=obj.image_id,
+            created_at=obj.created_at,
+            created_by=obj.created_by,
         )

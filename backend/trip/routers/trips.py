@@ -1,3 +1,4 @@
+from datetime import date
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
@@ -14,7 +15,9 @@ from ..models.models import (Image, Place, Trip, TripAttachment,
                              TripChecklistItemUpdate, TripCreate, TripDay,
                              TripDayBase, TripDayRead, TripInvitationRead,
                              TripItem, TripItemCreate, TripItemRead,
-                             TripItemUpdate, TripMember, TripMemberCreate,
+                             TripItemUpdate, TripJournalEntry,
+                             TripJournalEntryCreate, TripJournalEntryRead,
+                             TripJournalEntryUpdate, TripMember, TripMemberCreate,
                              TripMemberRead, TripPackingListItem,
                              TripPackingListItemCreate,
                              TripPackingListItemRead,
@@ -730,6 +733,125 @@ def delete_packing_item(
         raise HTTPException(status_code=404, detail="Not found")
 
     session.delete(item)
+    session.commit()
+    return {}
+
+
+# Journal (Remember stage). Note: intentionally NOT blocked on archived trips,
+# memories are written after travelling, when a trip is usually archived.
+@router.get("/{trip_id}/journal", response_model=list[TripJournalEntryRead])
+def read_journal(
+    session: SessionDep,
+    trip_id: int,
+    current_user: Annotated[str, Depends(get_current_username)],
+) -> list[TripJournalEntryRead]:
+    _get_verified_trip(session, trip_id, current_user)
+    entries = session.exec(
+        select(TripJournalEntry).where(TripJournalEntry.trip_id == trip_id)
+    ).all()
+    entries = sorted(entries, key=lambda e: (e.dt or date.min, e.created_at), reverse=True)
+    return [TripJournalEntryRead.serialize(e) for e in entries]
+
+
+@router.post("/{trip_id}/journal", response_model=TripJournalEntryRead)
+def create_journal_entry(
+    session: SessionDep,
+    trip_id: int,
+    data: TripJournalEntryCreate,
+    current_user: Annotated[str, Depends(get_current_username)],
+) -> TripJournalEntryRead:
+    _get_verified_trip(session, trip_id, current_user)
+
+    entry = TripJournalEntry(
+        title=data.title, text=data.text, dt=data.dt, trip_id=trip_id, created_by=current_user
+    )
+
+    filename = None
+    if data.image:
+        image_bytes = b64img_decode(data.image)
+        filename, file_size = save_image_to_file(image_bytes, 0)
+        if not filename:
+            raise HTTPException(status_code=400, detail="Bad request")
+        image = Image(filename=filename, file_size=file_size, user=current_user)
+        session.add(image)
+        session.flush()
+        entry.image_id = image.id
+
+    try:
+        session.add(entry)
+        session.commit()
+    except Exception:
+        session.rollback()
+        if filename:
+            remove_image(filename)
+        raise HTTPException(status_code=500, detail="Failed to create")
+
+    session.refresh(entry)
+    return TripJournalEntryRead.serialize(entry)
+
+
+@router.put("/{trip_id}/journal/{entry_id}", response_model=TripJournalEntryRead)
+def update_journal_entry(
+    session: SessionDep,
+    trip_id: int,
+    entry_id: int,
+    data: TripJournalEntryUpdate,
+    current_user: Annotated[str, Depends(get_current_username)],
+) -> TripJournalEntryRead:
+    _get_verified_trip(session, trip_id, current_user)
+
+    db_entry = session.exec(
+        select(TripJournalEntry).where(
+            TripJournalEntry.id == entry_id, TripJournalEntry.trip_id == trip_id
+        )
+    ).one_or_none()
+    if not db_entry:
+        raise HTTPException(status_code=404, detail="Not found")
+
+    entry_data = data.model_dump(exclude_unset=True, exclude={"image"})
+    for key, value in entry_data.items():
+        setattr(db_entry, key, value)
+
+    if data.image:
+        old_image = db_entry.image
+        image_bytes = b64img_decode(data.image)
+        filename, file_size = save_image_to_file(image_bytes, 0)
+        if not filename:
+            raise HTTPException(status_code=400, detail="Bad request")
+        image = Image(filename=filename, file_size=file_size, user=current_user)
+        session.add(image)
+        session.flush()
+        db_entry.image_id = image.id
+        if old_image:
+            session.delete(old_image)
+
+    session.add(db_entry)
+    session.commit()
+    session.refresh(db_entry)
+    return TripJournalEntryRead.serialize(db_entry)
+
+
+@router.delete("/{trip_id}/journal/{entry_id}")
+def delete_journal_entry(
+    session: SessionDep,
+    trip_id: int,
+    entry_id: int,
+    current_user: Annotated[str, Depends(get_current_username)],
+):
+    _get_verified_trip(session, trip_id, current_user)
+
+    entry = session.exec(
+        select(TripJournalEntry).where(
+            TripJournalEntry.id == entry_id, TripJournalEntry.trip_id == trip_id
+        )
+    ).one_or_none()
+    if not entry:
+        raise HTTPException(status_code=404, detail="Not found")
+
+    image = entry.image
+    session.delete(entry)
+    if image:
+        session.delete(image)
     session.commit()
     return {}
 

@@ -1,0 +1,14 @@
+<ng-container *transloco="let t">
+  <div class="flex items-center gap-1 overflow-x-auto no-scrollbar py-1">
+    @for (stage of stages; track stage.key) {
+    <button type="button" (click)="select(stage.key)"
+      [class]="stage.key === activeStage
+        ? 'bg-primary-600 text-white dark:bg-primary-200 dark:text-primary-900'
+        : 'bg-primary-100 text-primary-600 dark:bg-primary-800 dark:text-primary-300 hover:bg-primary-200 dark:hover:bg-primary-700'"
+      class="flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold whitespace-nowrap transition-colors">
+      <i class="pi {{ stage.icon }} text-[10px]"></i>
+      <span>{{ t('lifecycle.' + stage.key + '.name') }}</span>
+    </button>
+    }
+  </div>
+</ng-container>
